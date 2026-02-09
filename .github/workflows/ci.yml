@@ -6,13 +6,14 @@ on:
   pull_request:
 
 jobs:
-  lint-placeholder:
+  verify-structure:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Repo structure check
+      - name: Verify repo skeleton
         run: |
-          test -d frontend
-          test -d backend
-          test -d agent
-          test -f README.md
+          test -f backend/package.json
+          test -f backend/src/server.js
+          test -f frontend/index.html
+          test -f agent/app/main.py
+          test -f docs/RUN.md
